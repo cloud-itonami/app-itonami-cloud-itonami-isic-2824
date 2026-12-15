@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2824
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.heavyequipmanufacture.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2824")
+  (:iri-base "https://itonami.cloud/ns/heavy-equip-manufacture#")
+
+  (class :heavy-equip-manufacture/MachineryUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:heavy-equip-manufacture/DomainGovernedArtifact])
+    (:primary-key :heavy-equip-manufacture/entityId)
+    (:required [:heavy-equip-manufacture/entityId :heavy-equip-manufacture/unitModel :heavy-equip-manufacture/serialNumber :heavy-equip-manufacture/intakeTimestamp :heavy-equip-manufacture/productionStatus :heavy-equip-manufacture/isStabilityCertified])
+    (:invariant "Every machinery unit must pass through all gated production phases before a stability certificate can be issued.")
+    (:meaning "governor"))
+
+  (class :heavy-equip-manufacture/DesignRuleSet
+    (:extends [:kotoba/Resource])
+    (:implements [:heavy-equip-manufacture/DomainGovernedArtifact])
+    (:primary-key :heavy-equip-manufacture/entityId)
+    (:required [:heavy-equip-manufacture/entityId :heavy-equip-manufacture/jurisdictionCode :heavy-equip-manufacture/ruleVersion :heavy-equip-manufacture/effectiveDate :heavy-equip-manufacture/ruleCount :heavy-equip-manufacture/isActive])
+    (:invariant "Design rule verification must be completed before any stability test is conducted on a unit.")
+    (:meaning "advisor"))
+
+  (class :heavy-equip-manufacture/StabilityTestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:heavy-equip-manufacture/DomainGovernedArtifact])
+    (:primary-key :heavy-equip-manufacture/entityId)
+    (:required [:heavy-equip-manufacture/entityId :heavy-equip-manufacture/testType :heavy-equip-manufacture/testTimestamp :heavy-equip-manufacture/loadCapacity :heavy-equip-manufacture/brakingDistance :heavy-equip-manufacture/hasDefect])
+    (:invariant "A unit with any defect flagged in a stability test record must be re-tested before certificate issuance.")
+    (:meaning "screening"))
+
+  (class :heavy-equip-manufacture/RobotDispatchOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:heavy-equip-manufacture/DomainGovernedArtifact])
+    (:primary-key :heavy-equip-manufacture/entityId)
+    (:required [:heavy-equip-manufacture/entityId :heavy-equip-manufacture/robotId :heavy-equip-manufacture/taskType :heavy-equip-manufacture/dispatchTimestamp :heavy-equip-manufacture/estimatedDuration :heavy-equip-manufacture/isCompleted])
+    (:invariant "No robot dispatch order may be issued for a unit that is not in an active production phase.")
+    (:meaning "coordinator"))
+
+  (class :heavy-equip-manufacture/StabilityCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:heavy-equip-manufacture/DomainGovernedArtifact])
+    (:primary-key :heavy-equip-manufacture/entityId)
+    (:required [:heavy-equip-manufacture/entityId :heavy-equip-manufacture/certificateNumber :heavy-equip-manufacture/issuanceTimestamp :heavy-equip-manufacture/validityPeriod :heavy-equip-manufacture/issuingAuthority :heavy-equip-manufacture/isRevoked])
+    (:invariant "A stability certificate may only be issued when all test records for the unit show no defects and all design rules are verified.")
+    (:meaning "gate"))
+
+  (class :heavy-equip-manufacture/ProductionPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:heavy-equip-manufacture/DomainGovernedArtifact])
+    (:primary-key :heavy-equip-manufacture/entityId)
+    (:required [:heavy-equip-manufacture/entityId :heavy-equip-manufacture/phaseName :heavy-equip-manufacture/phaseOrder :heavy-equip-manufacture/startTimestamp :heavy-equip-manufacture/endTimestamp :heavy-equip-manufacture/isGated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A defined phase in the heavy equipment manufacturing workflow tracked by the governor."))
+
+  (relation :heavy-equip-manufacture/unitHasDesignRules
+    (:from :heavy-equip-manufacture/MachineryUnit)
+    (:to :heavy-equip-manufacture/DesignRuleSet)
+    (:foreign-key :heavy-equip-manufacture/entityId))
+
+  (relation :heavy-equip-manufacture/unitHasTestRecords
+    (:from :heavy-equip-manufacture/MachineryUnit)
+    (:to :heavy-equip-manufacture/StabilityTestRecord)
+    (:foreign-key :heavy-equip-manufacture/entityId))
+
+  (relation :heavy-equip-manufacture/testRecordYieldsCertificate
+    (:from :heavy-equip-manufacture/StabilityTestRecord)
+    (:to :heavy-equip-manufacture/StabilityCertificate)
+    (:foreign-key :heavy-equip-manufacture/entityId))
+
+  (relation :heavy-equip-manufacture/dispatchOrderTargetsUnit
+    (:from :heavy-equip-manufacture/RobotDispatchOrder)
+    (:to :heavy-equip-manufacture/MachineryUnit)
+    (:foreign-key :heavy-equip-manufacture/entityId))
+
+  (relation :heavy-equip-manufacture/phaseContainsUnit
+    (:from :heavy-equip-manufacture/ProductionPhase)
+    (:to :heavy-equip-manufacture/MachineryUnit)
+    (:foreign-key :heavy-equip-manufacture/entityId))
+
+  (action :heavy-equip-manufacture/register-machinery-unit
+    (:target :heavy-equip-manufacture/MachineryUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new machinery unit into the manufacturing pipeline for tracking and governance."))
+
+  (action :heavy-equip-manufacture/verify-design-rules
+    (:target :heavy-equip-manufacture/MachineryUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs jurisdiction-specific design rule verification against a machinery unit."))
+
+  (action :heavy-equip-manufacture/conduct-stability-test
+    (:target :heavy-equip-manufacture/StabilityTestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new stability and braking test record for a machinery unit."))
+
+  (action :heavy-equip-manufacture/dispatch-robot-task
+    (:target :heavy-equip-manufacture/RobotDispatchOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a dispatch order to assign a robotic unit to an assembly or testing task."))
+
+  (action :heavy-equip-manufacture/issue-stability-certificate
+    (:target :heavy-equip-manufacture/StabilityCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes and issues a stability certificate for a machinery unit that has passed all tests."))
+
+  (action :heavy-equip-manufacture/advance-production-phase
+    (:target :heavy-equip-manufacture/ProductionPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a machinery unit to the next production phase after governor approval."))
+
+)
