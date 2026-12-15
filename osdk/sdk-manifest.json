@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-282-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic2824",
+  "ontologySha256": "a811a0e3a3852bc3dc5025a76a72c87d7d50f64136f131f3d13624407cb35603",
+  "ontologyMetadataSha256": "4093455067bec75a457234c327d8659199cc54a8c1c5bd772b6773a50b450a92",
+  "sdkTreeSha256": "1ea5f386c371a0aee7c86d3d944c2973ba8da065ae5aee7f10cabc657713c4bc",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "22061b565e000ec9f0829549c1c36b01685df5c628e303a218fd570600de8d2c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ebb36052ee49f394cb9655ef6e3d6cf8ca24dbf3f0a3935a5da1a877da8aa3ba"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4e63adb0cd0613e9f574cf0c3a0cb3b3ab6340afbdb205d7878e8b45f8bca1bb"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceProductionPhase.ts",
+      "sha256": "14847bd8b07f8ae455da3b6cb03640b254e699e9c25129e58473a92c53f7fefe"
+    },
+    {
+      "path": "sdk/ontology/actions/conductStabilityTest.ts",
+      "sha256": "9a25b0afcffdf4c1c128e25d9b9d7fe946c2a603d544a355c6e66c8f88d32f95"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRobotTask.ts",
+      "sha256": "38dbf1d136ad24a86ea176a95010815ce0a418296fc35b012bfba7a36f3f5d2f"
+    },
+    {
+      "path": "sdk/ontology/actions/issueStabilityCertificate.ts",
+      "sha256": "9b76843149b17bbbb0065ff1629f371d7fada9248bbaa811e87a85490bdbb7fc"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMachineryUnit.ts",
+      "sha256": "b9c7745fabb59671663160045c331c4f232bc3d2ee0ee2f92a0c243e6994bdf1"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyDesignRules.ts",
+      "sha256": "3a06e1038ab223aa489152c57717f47b9f33f84116038151bfafae9fed1ed780"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b039447a14f3e975e8e568c79c77bd7ee62a7be956131a9fa8e1c52c2968f889"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ab2d5f1e8fa5f9d93172f18152a5047f813a6a4e8bf155f686ef81bdff30792c"
+    },
+    {
+      "path": "sdk/ontology/objects/DesignRuleSet.ts",
+      "sha256": "24067ba2eb85662e708e3772d17b5916698fb4fb375f9f7f2562f426eee9dae3"
+    },
+    {
+      "path": "sdk/ontology/objects/MachineryUnit.ts",
+      "sha256": "78a9144a87214ad97cd32b7efeabede0fa21a7269517c89aa0b68a2c8d467433"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionPhase.ts",
+      "sha256": "eb16890fae93bb8e555e790c6a624e3c32f34159ed080543af3d0b36d08a2b36"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotDispatchOrder.ts",
+      "sha256": "503f312516c101296551dcabf56fdc4679b72b2a59faf2f730262a1c3bb9a4e5"
+    },
+    {
+      "path": "sdk/ontology/objects/StabilityCertificate.ts",
+      "sha256": "78f09eb228595bd29affda835ef70889a3ccb616a08b5105fc58f988da994c4f"
+    },
+    {
+      "path": "sdk/ontology/objects/StabilityTestRecord.ts",
+      "sha256": "32a11d36d69b6cf1668f4b3f9a5f395817b0f8738d934545567ebaae58e35ed3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
