@@ -1,23 +1,16 @@
-export {
-  advanceProductionPhase,
-  conductStabilityTest,
-  dispatchRobotTask,
-  issueStabilityCertificate,
-  registerMachineryUnit,
-  verifyDesignRules,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DesignRuleSet,
-  MachineryUnit,
-  ProductionPhase,
-  RobotDispatchOrder,
-  StabilityCertificate,
-  StabilityTestRecord,
+  RepositoryAnchor,
+  Isic2824ConceptNode,
+  Isic2824CrosswalkEdge,
+  Isic2824Receipt,
+  Isic2824SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

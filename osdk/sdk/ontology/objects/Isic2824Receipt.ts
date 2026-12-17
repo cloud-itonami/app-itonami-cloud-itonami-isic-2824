@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MachineryUnit } from './MachineryUnit.js';
-import type { StabilityCertificate } from './StabilityCertificate.js';
+import type { Isic2824SchemeEntry } from './Isic2824SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StabilityTestRecord {
+export namespace Isic2824Receipt {
   export type PropertyKeys =
-    | 'brakingDistance'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasDefect'
-    | 'loadCapacity'
-    | 'testTimestamp'
-    | 'testType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly certificates: StabilityCertificate.ObjectSet;
-    readonly machineryUnits: $SingleLinkAccessor<MachineryUnit>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2824SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BrakingDistance'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly brakingDistance: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace StabilityTestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace StabilityTestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HasDefect'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasDefect: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoadCapacity'
+     *   display name: 'ReceiptId'
      */
-    readonly loadCapacity: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TestTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly testTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestType'
+     *   display name: 'RootCid'
      */
-    readonly testType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace StabilityTestRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StabilityTestRecord, StabilityTestRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2824Receipt, Isic2824Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StabilityTestRecord.Props = keyof StabilityTestRecord.Props,
-  > = $Osdk.Instance<StabilityTestRecord, OPTIONS, K>;
+    K extends keyof Isic2824Receipt.Props = keyof Isic2824Receipt.Props,
+  > = $Osdk.Instance<Isic2824Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StabilityTestRecord.Props = keyof StabilityTestRecord.Props,
+    K extends keyof Isic2824Receipt.Props = keyof Isic2824Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StabilityTestRecord extends $ObjectTypeDefinition {
+export interface Isic2824Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StabilityTestRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2824Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StabilityTestRecord.ObjectSet;
-    props: StabilityTestRecord.Props;
-    linksType: StabilityTestRecord.Links;
-    strictProps: StabilityTestRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StabilityTestRecord';
-    description: 'A record of stability and braking tests performed on a machinery unit during manufacturing.';
-    displayName: 'Stability Test Record';
+    objectSet: Isic2824Receipt.ObjectSet;
+    props: Isic2824Receipt.Props;
+    linksType: Isic2824Receipt.Links;
+    strictProps: Isic2824Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2824Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2824.';
+    displayName: 'ISIC-2824 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface StabilityTestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certificates: $ObjectMetadata.Link<StabilityCertificate, true>;
-      machineryUnits: $ObjectMetadata.Link<MachineryUnit, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2824SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BrakingDistance'
+       *   display name: 'CanonicalTargetId'
        */
-      brakingDistance: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface StabilityTestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface StabilityTestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasDefect'
+       *   display name: 'OntologyVerificationState'
        */
-      hasDefect: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoadCapacity'
+       *   display name: 'ReceiptId'
        */
-      loadCapacity: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      testTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestType'
+       *   display name: 'RootCid'
        */
-      testType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface StabilityTestRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StabilityTestRecord';
+    rid: 'ri.Isic2824Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StabilityTestRecord = {
+export const Isic2824Receipt = {
   type: 'object',
-  apiName: 'StabilityTestRecord',
+  apiName: 'Isic2824Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StabilityTestRecord',
+    rid: 'ri.Isic2824Receipt',
   },
-} satisfies StabilityTestRecord & { internalDoNotUseMetadata: { rid: string } } as StabilityTestRecord;
+} satisfies Isic2824Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2824Receipt;
